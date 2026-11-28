@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com/3.4.16"></script>
 <script>
-tailwind.config={theme:{extend:{colors:{ivory:'#F8F4ED',cream:'#F1EAE0',nude:'#D8BFA8',champagne:'#B89A67',cocoa:'#3B2F28',taupe:'#8A7B70'},fontFamily:{serif:['"Cormorant Garamond"','Georgia','serif'],sans:['Jost','system-ui','sans-serif']}}}}
+tailwind.config={theme:{extend:{colors:{ivory:'#F8F4ED',cream:'#F1EAE0',nude:'#D8BFA8',champagne:'#B89A67',sage:'#5E6A50',sagelt:'#E9ECE1',cocoa:'#3B2F28',taupe:'#8A7B70'},fontFamily:{serif:['"Cormorant Garamond"','Georgia','serif'],sans:['Jost','system-ui','sans-serif']}}}}
 </script>
 <style>
   body{background:#F8F4ED;color:#3B2F28}
@@ -31,7 +31,7 @@ tailwind.config={theme:{extend:{colors:{ivory:'#F8F4ED',cream:'#F1EAE0',nude:'#D
   Store concept for illustration only. The final store will be built in your Shopify account with your own logo, photos and copy, and will be more refined.
 </div>
 
-<div class="bg-cream text-center text-[11px] tracking-[.25em] uppercase py-2 text-taupe">Now taking the waitlist · First jars ship in January</div>
+<div class="bg-sage text-center text-[11px] tracking-[.25em] uppercase py-2 text-ivory/90">Now taking the waitlist · First jars ship in January</div>
 
 <header class="sticky top-0 z-40 bg-ivory/90 backdrop-blur border-b border-nude/40">
   <div class="max-w-6xl mx-auto px-5 h-16 grid grid-cols-3 items-center">
@@ -129,9 +129,9 @@ const pages={
   </div>
 </section>
 
-<section class="border-y border-nude/40 bg-cream/60">
+<section class="bg-sagelt">
   <div class="max-w-6xl mx-auto px-5 py-14 grid sm:grid-cols-3 gap-10 text-center">
-    ${[['leaf','Fragrance-free','Nothing added for scent. Kind to sensitive and changing skin.'],['droplets','Airless pump','Keeps the formula fresh to the last drop, no fingers in the jar.'],['hand-heart','Face &amp; hands','One cream for the two places that show the years first.']].map(([i,t,d])=>`<div><i data-lucide="${i}" class="w-6 h-6 mx-auto text-champagne mb-4" stroke-width="1.25"></i><p class="font-serif text-2xl mb-2">${t}</p><p class="text-taupe text-sm max-w-xs mx-auto">${d}</p></div>`).join('')}
+    ${[['leaf','Fragrance-free','Nothing added for scent. Kind to sensitive and changing skin.'],['droplets','Airless pump','Keeps the formula fresh to the last drop, no fingers in the jar.'],['hand-heart','Face &amp; hands','One cream for the two places that show the years first.']].map(([i,t,d])=>`<div><i data-lucide="${i}" class="w-6 h-6 mx-auto text-sage mb-4" stroke-width="1.25"></i><p class="font-serif text-2xl mb-2">${t}</p><p class="text-taupe text-sm max-w-xs mx-auto">${d}</p></div>`).join('')}
   </div>
 </section>
 
@@ -142,32 +142,32 @@ const pages={
     <h2 class="font-serif text-4xl sm:text-5xl leading-tight mb-6">Velvet texture.<br>Lasting comfort.</h2>
     <p class="text-taupe leading-relaxed mb-8">Squalane, ceramides and niacinamide in a silky base that sinks in fast and leaves no shine. Made for the dryness, fine lines and uneven tone that arrive after 45.</p>
     <ul class="space-y-3 text-sm mb-10">
-      ${['Softens the look of fine lines','Restores the moisture barrier','Evens tone over time','Dermatologist-tested, fragrance-free'].map(x=>`<li class="flex gap-3"><i data-lucide="check" class="w-4 h-4 text-champagne mt-0.5"></i>${x}</li>`).join('')}
+      ${['Softens the look of fine lines','Restores the moisture barrier','Evens tone over time','Dermatologist-tested, fragrance-free'].map(x=>`<li class="flex gap-3"><i data-lucide="check" class="w-4 h-4 text-sage mt-0.5"></i>${x}</li>`).join('')}
     </ul>
     <a href="#/product" class="inline-block bg-cocoa text-ivory px-8 py-4 text-[12px] tracking-[.25em] uppercase hover:bg-black transition">Discover the cream</a>
   </div>
 </section>
 
-<section class="bg-cocoa text-ivory">
+<section class="bg-sage text-ivory">
   <div class="max-w-4xl mx-auto px-5 py-24 text-center">
-    <p class="text-[11px] tracking-[.3em] uppercase text-nude mb-6">Our story</p>
+    <p class="text-[11px] tracking-[.3em] uppercase text-[#E4CF9F] mb-6">Our story</p>
     <p class="font-serif text-3xl sm:text-4xl leading-snug italic">“I wanted one beautiful thing on my vanity that treated my skin, and me, with respect. So I made it.”</p>
     <div class="line h-px w-24 mx-auto my-8"></div>
     <a href="#/story" class="text-[12px] tracking-[.25em] uppercase border-b border-nude pb-1 hover:text-nude">Read our story</a>
   </div>
 </section>
 
-<section id="waitlist" class="max-w-2xl mx-auto px-5 py-24 text-center">
+<section id="waitlist" class="bg-sagelt"><div class="max-w-2xl mx-auto px-5 py-24 text-center">
   <p class="text-[11px] tracking-[.3em] uppercase text-champagne mb-5">The waitlist</p>
   <h2 class="font-serif text-4xl sm:text-5xl mb-4">Be first in January</h2>
   <p class="text-taupe mb-9">Join the list for early access and a welcome note from our founder. One email a month, never more.</p>
   <form class="wl flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
-    <input type="email" required placeholder="Email address" class="flex-1 bg-transparent border border-nude px-5 py-4 outline-none focus:border-cocoa placeholder:text-taupe/70">
-    <button class="bg-cocoa text-ivory px-8 py-4 text-[12px] tracking-[.25em] uppercase hover:bg-black transition">Join</button>
+    <input type="email" required placeholder="Email address" class="flex-1 bg-white/70 border border-nude px-5 py-4 outline-none focus:border-cocoa placeholder:text-taupe/70">
+    <button class="bg-sage text-ivory px-8 py-4 text-[12px] tracking-[.25em] uppercase hover:bg-cocoa transition">Join</button>
   </form>
   <p class="wlok hidden mt-5 text-champagne">Thank you. You're on the list.</p>
   <p class="text-[11px] text-taupe mt-6">Connects to Klaviyo or Shopify Email in the live store.</p>
-</section>`,
+</div></section>`,
 
 '/product':()=>`
 <section class="max-w-6xl mx-auto px-5 pt-8 pb-16">
@@ -182,7 +182,7 @@ const pages={
       </div>
     </div>
     <div class="fade">
-      <p class="text-[11px] tracking-[.3em] uppercase text-champagne mb-3">Pre-order · ships January</p>
+      <p class="inline-block text-[11px] tracking-[.3em] uppercase bg-sagelt text-sage px-3 py-1 mb-4">Pre-order · ships January</p>
       <h1 class="font-serif text-4xl sm:text-5xl mb-3">Face &amp; Hand Cream</h1>
       <div class="flex items-center gap-3 mb-6 text-sm text-taupe"><span class="text-champagne tracking-widest">★★★★★</span><span>Fragrance-free · 50 mL airless pump</span></div>
       <p class="text-taupe leading-relaxed mb-8">A rich yet weightless cream with squalane, ceramides and niacinamide. Use it on face, neck and hands, morning and night.</p>
@@ -197,8 +197,8 @@ const pages={
       <button id="addBtn" class="w-full bg-cocoa text-ivory py-4 text-[12px] tracking-[.25em] uppercase hover:bg-black transition">Pre-order · $${offers[choice].price}</button>
       <button id="notifyBtn" class="w-full mt-3 border border-cocoa/40 py-4 text-[12px] tracking-[.25em] uppercase hover:border-cocoa transition">Notify me when it ships</button>
       <div class="flex flex-wrap gap-x-6 gap-y-2 mt-6 text-[12px] text-taupe">
-        <span class="flex items-center gap-2"><i data-lucide="truck" class="w-4 h-4"></i>Free US shipping over $60</span>
-        <span class="flex items-center gap-2"><i data-lucide="rotate-ccw" class="w-4 h-4"></i>30-day returns</span>
+        <span class="flex items-center gap-2"><i data-lucide="truck" class="w-4 h-4 text-sage"></i>Free US shipping over $60</span>
+        <span class="flex items-center gap-2"><i data-lucide="rotate-ccw" class="w-4 h-4 text-sage"></i>30-day returns</span>
       </div>
 
       <div class="mt-10 border-t border-nude/50">
