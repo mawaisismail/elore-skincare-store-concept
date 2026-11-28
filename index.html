@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E'LORE — Store Concept</title>
+<meta name="description" content="Storefront concept for E'LORE premium skincare. Demo for illustration only.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{ivory:'#F8F4ED',cream:'#F1EAE0',nude:'#D8BFA8',champagne:'#B89A67',cocoa:'#3B2F28',taupe:'#8A7B70'},fontFamily:{serif:['"Cormorant Garamond"','Georgia','serif'],sans:['Jost','system-ui','sans-serif']}}}}
+</script>
+<style>
+  body{background:#F8F4ED;color:#3B2F28}
+  .fade{animation:f .7s ease both}@keyframes f{from{opacity:0;transform:translateY(10px)}}
+  .rise{animation:r 1.1s cubic-bezier(.2,.7,.2,1) both}@keyframes r{from{opacity:0;transform:translateY(24px)}}
+  details summary::-webkit-details-marker{display:none}
+  details[open] .chev{transform:rotate(45deg)}
+  .opt[aria-checked="true"]{border-color:#3B2F28;background:#fff}
+  .opt[aria-checked="true"] .dot{background:#3B2F28;box-shadow:inset 0 0 0 3px #fff}
+  .line{background:linear-gradient(90deg,transparent,#B89A67,transparent)}
+  .drawer{transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+  @media (prefers-reduced-motion:reduce){.fade,.rise{animation:none}}
+</style>
+</head>
+<body class="font-sans font-light antialiased">
+
+<div class="bg-cocoa text-ivory text-center text-[11px] sm:text-xs tracking-wide px-4 py-2">
+  Store concept for illustration only. The final store will be built in your Shopify account with your own logo, photos and copy, and will be more refined.
+</div>
+
+<div class="bg-cream text-center text-[11px] tracking-[.25em] uppercase py-2 text-taupe">Now taking the waitlist · First jars ship in January</div>
+
+<header class="sticky top-0 z-40 bg-ivory/90 backdrop-blur border-b border-nude/40">
+  <div class="max-w-6xl mx-auto px-5 h-16 grid grid-cols-3 items-center">
+    <nav class="hidden md:flex gap-7 text-[12px] tracking-[.2em] uppercase text-taupe">
+      <a href="#/product" class="hover:text-cocoa">Shop</a><a href="#/story" class="hover:text-cocoa">Our Story</a><a href="#/faq" class="hover:text-cocoa">FAQ</a>
+    </nav>
+    <button id="menuBtn" class="md:hidden justify-self-start" aria-label="Menu"><i data-lucide="menu" class="w-5 h-5"></i></button>
+    <a href="#/" class="justify-self-center font-serif text-3xl tracking-[.18em]">E'LORE</a>
+    <div class="justify-self-end flex items-center gap-5">
+      <a href="#/contact" class="hidden md:block text-[12px] tracking-[.2em] uppercase text-taupe hover:text-cocoa">Contact</a>
+      <button id="cartBtn" class="relative" aria-label="Open bag"><i data-lucide="shopping-bag" class="w-5 h-5"></i><span id="cartCount" class="absolute -top-1.5 -right-2 text-[10px] bg-champagne text-white rounded-full w-4 h-4 grid place-items-center">0</span></button>
+    </div>
+  </div>
+  <div id="mobileNav" class="hidden md:hidden border-t border-nude/40 px-5 py-4 space-y-3 text-sm tracking-[.2em] uppercase text-taupe">
+    <a href="#/product" class="block">Shop</a><a href="#/story" class="block">Our Story</a><a href="#/faq" class="block">FAQ</a><a href="#/contact" class="block">Contact</a>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer class="border-t border-nude/40 mt-10">
+  <div class="max-w-6xl mx-auto px-5 py-14 grid md:grid-cols-4 gap-10 text-sm">
+    <div class="md:col-span-2">
+      <p class="font-serif text-3xl tracking-[.18em] mb-3">E'LORE</p>
+      <p class="text-taupe max-w-sm">Still You. Always Beautiful. Fragrance-free skincare made in small batches for women who know themselves.</p>
+    </div>
+    <div class="space-y-2 text-taupe"><p class="text-cocoa tracking-[.2em] uppercase text-[11px] mb-3">Shop</p><a href="#/product" class="block hover:text-cocoa">Face &amp; Hand Cream</a><a href="#/story" class="block hover:text-cocoa">Our Story</a><a href="#/faq" class="block hover:text-cocoa">FAQ</a></div>
+    <div class="space-y-2 text-taupe"><p class="text-cocoa tracking-[.2em] uppercase text-[11px] mb-3">Care</p><a href="#/policy/shipping" class="block hover:text-cocoa">Shipping</a><a href="#/policy/returns" class="block hover:text-cocoa">Returns</a><a href="#/policy/privacy" class="block hover:text-cocoa">Privacy</a><a href="#/policy/terms" class="block hover:text-cocoa">Terms</a></div>
+  </div>
+  <p class="text-center text-[11px] text-taupe pb-8">Charlotte, North Carolina · Concept by Muhammad Awais, Shopify developer</p>
+</footer>
+
+<!-- Bag drawer -->
+<div id="overlay" class="fixed inset-0 bg-cocoa/30 z-50 hidden"></div>
+<aside id="drawer" class="drawer fixed top-0 right-0 h-full w-full sm:w-[400px] bg-ivory z-50 translate-x-full flex flex-col" aria-label="Bag">
+  <div class="flex items-center justify-between px-6 h-16 border-b border-nude/40"><p class="font-serif text-2xl">Your bag</p><button id="closeBag" aria-label="Close"><i data-lucide="x" class="w-5 h-5"></i></button></div>
+  <div id="bagItems" class="flex-1 overflow-y-auto px-6 py-6 space-y-5"></div>
+  <div class="border-t border-nude/40 p-6 space-y-4">
+    <div class="flex justify-between"><span class="text-taupe">Subtotal</span><span id="bagTotal" class="font-serif text-2xl">$0</span></div>
+    <p class="text-[12px] text-taupe">Pre-order. You'll be charged now and your jars ship in January.</p>
+    <button id="checkoutBtn" class="w-full bg-cocoa text-ivory py-4 text-[12px] tracking-[.25em] uppercase hover:bg-black transition">Checkout</button>
+  </div>
+</aside>
+
+<div id="modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-cocoa/40 p-5">
+  <div class="bg-ivory max-w-sm w-full p-10 text-center fade">
+    <p class="font-serif text-3xl mb-3" id="modalTitle">Shopify checkout</p>
+    <p class="text-taupe text-sm mb-7" id="modalText">In the live store this opens your Shopify checkout with Shop Pay, Apple Pay and cards. The concept stops here.</p>
+    <button id="modalClose" class="border border-cocoa px-8 py-3 text-[12px] tracking-[.25em] uppercase hover:bg-cocoa hover:text-ivory transition">Close</button>
+  </div>
+</div>
+<div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[70] bg-cocoa text-ivory px-5 py-3 text-sm opacity-0 pointer-events-none transition">Added</div>
+
+<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script>
+// Airless pump jar drawn in SVG
+function jar(scale=1){return `<svg viewBox="0 0 200 360" xmlns="http://www.w3.org/2000/svg" aria-label="E'LORE airless pump jar" class="w-full h-auto">
+<defs>
+ <linearGradient id="body" x1="0" x2="1"><stop offset="0" stop-color="#E9DCCB"/><stop offset=".35" stop-color="#FBF7F1"/><stop offset=".6" stop-color="#F3EADD"/><stop offset="1" stop-color="#D9C7B1"/></linearGradient>
+ <linearGradient id="gold" x1="0" x2="1"><stop offset="0" stop-color="#9C7F50"/><stop offset=".45" stop-color="#E4CF9F"/><stop offset=".7" stop-color="#C2A26C"/><stop offset="1" stop-color="#8E7247"/></linearGradient>
+ <radialGradient id="sh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#3B2F28" stop-opacity=".22"/><stop offset="1" stop-color="#3B2F28" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="100" cy="345" rx="78" ry="10" fill="url(#sh)"/>
+<rect x="84" y="20" width="32" height="22" rx="4" fill="url(#gold)"/>
+<rect x="70" y="40" width="60" height="16" rx="3" fill="url(#gold)"/>
+<rect x="56" y="56" width="88" height="44" rx="6" fill="url(#gold)"/>
+<rect x="44" y="98" width="112" height="244" rx="14" fill="url(#body)" stroke="#CDB89D" stroke-width="1"/>
+<rect x="44" y="98" width="112" height="6" fill="#B89A67" opacity=".55"/>
+<text x="100" y="196" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="25" letter-spacing="4" fill="#3B2F28">E'LORE</text>
+<line x1="82" y1="210" x2="118" y2="210" stroke="#B89A67" stroke-width="1"/>
+<text x="100" y="230" text-anchor="middle" font-family="Jost, sans-serif" font-size="8.5" letter-spacing="2.4" fill="#8A7B70">FACE &amp; HAND CREAM</text>
+<text x="100" y="244" text-anchor="middle" font-family="Jost, sans-serif" font-size="7" letter-spacing="2" fill="#8A7B70">FRAGRANCE-FREE</text>
+<text x="100" y="318" text-anchor="middle" font-family="Jost, sans-serif" font-size="7.5" letter-spacing="2" fill="#8A7B70">50 mL · 1.7 FL OZ</text>
+</svg>`}
+function duo(){return `<div class="flex items-end justify-center gap-2"><div class="w-1/2 -mr-6 translate-y-2">${jar()}</div><div class="w-1/2">${jar()}</div></div>`}
+
+const offers={single:{label:'Single jar',price:39,note:'50 mL · about 2 months of daily use'},duo:{label:'Two-jar set',price:70,note:'Save $8 · one for the vanity, one for your bag'}};
+let choice='single', bag=[];
+
+const pages={
+'/':()=>`
+<section class="max-w-6xl mx-auto px-5 pt-10 md:pt-16 pb-20 grid md:grid-cols-2 gap-10 items-center">
+  <div class="rise order-2 md:order-1">
+    <p class="text-[11px] tracking-[.3em] uppercase text-champagne mb-6">Face &amp; Hand Cream · Ships January</p>
+    <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl leading-[1.02]">Still you.<br><em class="text-champagne not-italic font-serif italic">Always beautiful.</em></h1>
+    <p class="mt-7 text-taupe text-lg max-w-md leading-relaxed">A rich, fragrance-free cream for face and hands, made for skin in its most confident years. One quiet step, every day.</p>
+    <div class="mt-9 flex flex-wrap gap-3">
+      <a href="#/product" class="bg-cocoa text-ivory px-8 py-4 text-[12px] tracking-[.25em] uppercase hover:bg-black transition">Pre-order · $39</a>
+      <a href="#waitlist" class="border border-cocoa/40 px-8 py-4 text-[12px] tracking-[.25em] uppercase hover:border-cocoa transition">Join the waitlist</a>
+    </div>
+  </div>
+  <div class="order-1 md:order-2 relative">
+    <div class="absolute inset-6 rounded-full bg-cream"></div>
+    <div class="relative w-52 sm:w-64 mx-auto py-6 rise" style="animation-delay:.15s">${jar()}</div>
+  </div>
+</section>
+
+<section class="border-y border-nude/40 bg-cream/60">
+  <div class="max-w-6xl mx-auto px-5 py-14 grid sm:grid-cols-3 gap-10 text-center">
+    ${[['leaf','Fragrance-free','Nothing added for scent. Kind to sensitive and changing skin.'],['droplets','Airless pump','Keeps the formula fresh to the last drop, no fingers in the jar.'],['hand-heart','Face &amp; hands','One cream for the two places that show the years first.']].map(([i,t,d])=>`<div><i data-lucide="${i}" class="w-6 h-6 mx-auto text-champagne mb-4" stroke-width="1.25"></i><p class="font-serif text-2xl mb-2">${t}</p><p class="text-taupe text-sm max-w-xs mx-auto">${d}</p></div>`).join('')}
+  </div>
+</section>
+
+<section class="max-w-6xl mx-auto px-5 py-24 grid md:grid-cols-2 gap-14 items-center">
+  <div class="bg-cream aspect-[4/5] flex items-center justify-center"><div class="w-44 sm:w-52">${jar()}</div></div>
+  <div>
+    <p class="text-[11px] tracking-[.3em] uppercase text-champagne mb-5">The cream</p>
+    <h2 class="font-serif text-4xl sm:text-5xl leading-tight mb-6">Velvet texture.<br>Lasting comfort.</h2>
+    <p class="text-taupe leading-relaxed mb-8">Squalane, ceramides and niacinamide in a silky base that sinks in fast and leaves no shine. Made for the dryness, fine lines and uneven tone that arrive after 45.</p>
+    <ul class="space-y-3 text-sm mb-10">
+      ${['Softens the look of fine lines','Restores the moisture barrier','Evens tone over time','Dermatologist-tested, fragrance-free'].map(x=>`<li class="flex gap-3"><i data-lucide="check" class="w-4 h-4 text-champagne mt-0.5"></i>${x}</li>`).join('')}
+    </ul>
+    <a href="#/product" class="inline-block bg-cocoa text-ivory px-8 py-4 text-[12px] tracking-[.25em] uppercase hover:bg-black transition">Discover the cream</a>
+  </div>
+</section>
+
+<section class="bg-cocoa text-ivory">
+  <div class="max-w-4xl mx-auto px-5 py-24 text-center">
+    <p class="text-[11px] tracking-[.3em] uppercase text-nude mb-6">Our story</p>
+    <p class="font-serif text-3xl sm:text-4xl leading-snug italic">“I wanted one beautiful thing on my vanity that treated my skin, and me, with respect. So I made it.”</p>
+    <div class="line h-px w-24 mx-auto my-8"></div>
+    <a href="#/story" class="text-[12px] tracking-[.25em] uppercase border-b border-nude pb-1 hover:text-nude">Read our story</a>
+  </div>
+</section>
+
+<section id="waitlist" class="max-w-2xl mx-auto px-5 py-24 text-center">
+  <p class="text-[11px] tracking-[.3em] uppercase text-champagne mb-5">The waitlist</p>
+  <h2 class="font-serif text-4xl sm:text-5xl mb-4">Be first in January</h2>
+  <p class="text-taupe mb-9">Join the list for early access and a welcome note from our founder. One email a month, never more.</p>
+  <form class="wl flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+    <input type="email" required placeholder="Email address" class="flex-1 bg-transparent border border-nude px-5 py-4 outline-none focus:border-cocoa placeholder:text-taupe/70">
+    <button class="bg-cocoa text-ivory px-8 py-4 text-[12px] tracking-[.25em] uppercase hover:bg-black transition">Join</button>
+  </form>
+  <p class="wlok hidden mt-5 text-champagne">Thank you. You're on the list.</p>
+  <p class="text-[11px] text-taupe mt-6">Connects to Klaviyo or Shopify Email in the live store.</p>
+</section>`,
+
+'/product':()=>`
+<section class="max-w-6xl mx-auto px-5 pt-8 pb-16">
+  <p class="text-[12px] text-taupe mb-6"><a href="#/" class="hover:text-cocoa">Home</a> / Face &amp; Hand Cream</p>
+  <div class="grid md:grid-cols-2 gap-10 lg:gap-16">
+    <div class="space-y-3">
+      <div class="bg-cream aspect-square flex items-center justify-center"><div id="mainImg" class="w-48 sm:w-56 fade">${choice==='duo'?'<div class="w-72 sm:w-80">'+duo()+'</div>':jar()}</div></div>
+      <div class="grid grid-cols-3 gap-3">
+        <div class="bg-cream aspect-square flex items-center justify-center"><div class="w-12">${jar()}</div></div>
+        <div class="bg-cream aspect-square flex items-center justify-center p-3"><div class="w-24">${duo()}</div></div>
+        <div class="bg-cream aspect-square flex items-center justify-center text-center p-3"><p class="font-serif text-lg italic text-taupe leading-tight">Lifestyle photo goes here</p></div>
+      </div>
+    </div>
+    <div class="fade">
+      <p class="text-[11px] tracking-[.3em] uppercase text-champagne mb-3">Pre-order · ships January</p>
+      <h1 class="font-serif text-4xl sm:text-5xl mb-3">Face &amp; Hand Cream</h1>
+      <div class="flex items-center gap-3 mb-6 text-sm text-taupe"><span class="text-champagne tracking-widest">★★★★★</span><span>Fragrance-free · 50 mL airless pump</span></div>
+      <p class="text-taupe leading-relaxed mb-8">A rich yet weightless cream with squalane, ceramides and niacinamide. Use it on face, neck and hands, morning and night.</p>
+
+      <div role="radiogroup" aria-label="Choose an option" class="space-y-3 mb-7" id="opts">
+        ${Object.entries(offers).map(([k,o])=>`<button role="radio" aria-checked="${choice===k}" data-k="${k}" class="opt w-full flex items-center gap-4 border border-nude px-5 py-4 text-left transition">
+          <span class="dot w-4 h-4 rounded-full border border-cocoa shrink-0"></span>
+          <span class="flex-1"><span class="block font-medium">${o.label}</span><span class="block text-[12px] text-taupe">${o.note}</span></span>
+          <span class="font-serif text-2xl">$${o.price}</span></button>`).join('')}
+      </div>
+
+      <button id="addBtn" class="w-full bg-cocoa text-ivory py-4 text-[12px] tracking-[.25em] uppercase hover:bg-black transition">Pre-order · $${offers[choice].price}</button>
+      <button id="notifyBtn" class="w-full mt-3 border border-cocoa/40 py-4 text-[12px] tracking-[.25em] uppercase hover:border-cocoa transition">Notify me when it ships</button>
+      <div class="flex flex-wrap gap-x-6 gap-y-2 mt-6 text-[12px] text-taupe">
+        <span class="flex items-center gap-2"><i data-lucide="truck" class="w-4 h-4"></i>Free US shipping over $60</span>
+        <span class="flex items-center gap-2"><i data-lucide="rotate-ccw" class="w-4 h-4"></i>30-day returns</span>
+      </div>
+
+      <div class="mt-10 border-t border-nude/50">
+        ${[['Key ingredients','<b class="font-medium text-cocoa">Squalane</b> for softness, <b class="font-medium text-cocoa">ceramides</b> to rebuild the barrier, <b class="font-medium text-cocoa">niacinamide</b> to even tone, and <b class="font-medium text-cocoa">shea butter</b> for lasting comfort. No fragrance, no essential oils, no parabens.'],
+           ['How to use','Press one pump between your fingertips and smooth over clean face and neck, morning and evening. Use another pump on the backs of your hands whenever they feel dry.'],
+           ['Full ingredient list','Aqua, Squalane, Butyrospermum Parkii (Shea) Butter, Glycerin, Niacinamide, Ceramide NP, Ceramide AP, Cholesterol, Tocopherol … (placeholder list, replaced with the final INCI).'],
+           ['FAQ','Is it suitable for sensitive skin? Yes, it is fragrance-free and dermatologist-tested. Can men use it? Of course. How long does a jar last? About two months of twice-daily use.']]
+          .map(([t,b],i)=>`<details class="border-b border-nude/50 py-5" ${i===0?'open':''}><summary class="flex justify-between items-center cursor-pointer list-none"><span class="font-serif text-xl">${t}</span><span class="chev transition text-champagne text-xl">+</span></summary><p class="text-taupe text-sm leading-relaxed mt-4">${b}</p></details>`).join('')}
+      </div>
+    </div>
+  </div>
+</section>`,
+
+'/story':()=>`
+<section class="max-w-3xl mx-auto px-5 py-20 fade">
+  <p class="text-[11px] tracking-[.3em] uppercase text-champagne mb-5 text-center">Our story</p>
+  <h1 class="font-serif text-5xl sm:text-6xl text-center leading-tight mb-12">Made for the woman<br>you already are.</h1>
+  <div class="space-y-6 text-taupe text-lg leading-relaxed">
+    <p>E'LORE began in Charlotte, North Carolina, with a simple frustration: skincare for women over 45 either promised to turn back time or looked like a hospital shelf.</p>
+    <p>We wanted something quieter. One honest, beautifully made cream that cares for skin as it is now, without fragrance, without fuss.</p>
+    <p class="font-serif text-2xl text-cocoa italic text-center py-6">Still You. Always Beautiful.</p>
+    <p>Every batch is small, every jar is airless, and every formula is tested on the women it is made for. This is only the beginning.</p>
+  </div>
+</section>`,
+
+'/faq':()=>`
+<section class="max-w-3xl mx-auto px-5 py-20 fade">
+  <h1 class="font-serif text-5xl text-center mb-12">Questions</h1>
+  ${[['When will my order ship?','All pre-orders ship in January in the order they were placed. We will email tracking as soon as your jar leaves us.'],['Is it fragrance-free?','Yes. There is no added fragrance or essential oil.'],['What is the difference between the options?','The single jar is $39. The two-jar set is $70 and saves you $8.'],['Do you ship internationally?','We ship within the US at launch. International shipping is coming later in 2027.'],['Can I return it?','Unopened jars can be returned within 30 days. If it does not suit your skin, write to us and we will make it right.']]
+  .map(([q,a])=>`<details class="border-b border-nude/50 py-5"><summary class="flex justify-between items-center cursor-pointer list-none"><span class="font-serif text-xl">${q}</span><span class="chev transition text-champagne text-xl">+</span></summary><p class="text-taupe mt-4 leading-relaxed">${a}</p></details>`).join('')}
+</section>`,
+
+'/contact':()=>`
+<section class="max-w-xl mx-auto px-5 py-20 fade">
+  <h1 class="font-serif text-5xl text-center mb-4">Contact</h1>
+  <p class="text-taupe text-center mb-10">We read every message and reply within one business day.</p>
+  <form class="ct space-y-4">
+    <input required placeholder="Name" class="w-full bg-transparent border border-nude px-5 py-4 outline-none focus:border-cocoa">
+    <input required type="email" placeholder="Email" class="w-full bg-transparent border border-nude px-5 py-4 outline-none focus:border-cocoa">
+    <textarea required rows="5" placeholder="Message" class="w-full bg-transparent border border-nude px-5 py-4 outline-none focus:border-cocoa"></textarea>
+    <button class="w-full bg-cocoa text-ivory py-4 text-[12px] tracking-[.25em] uppercase hover:bg-black transition">Send</button>
+  </form>
+  <p class="ctok hidden text-center text-champagne mt-5">Thank you. We'll be in touch soon.</p>
+</section>`,
+
+'/policy':(p)=>`
+<section class="max-w-3xl mx-auto px-5 py-20 fade">
+  <h1 class="font-serif text-5xl mb-8 capitalize">${p} policy</h1>
+  <p class="text-taupe leading-relaxed">Your ${p} policy text goes here, set up in Shopify's policy pages so it also appears at checkout.</p>
+</section>`
+};
+
+const app=document.getElementById('app');
+function render(){
+  const h=(location.hash||'#/').slice(1);const [_,a,b]=h.split('/');
+  const key='/'+(a||'');
+  app.innerHTML=(key==='/policy'?pages['/policy'](b||'shipping'):(pages[key]||pages['/'])());
+  document.getElementById('mobileNav').classList.add('hidden');
+  window.scrollTo(0,0);bind();lucide.createIcons();
+}
+function bind(){
+  document.querySelectorAll('.wl').forEach(f=>f.onsubmit=e=>{e.preventDefault();f.nextElementSibling.classList.remove('hidden');f.reset();});
+  const ct=document.querySelector('.ct');if(ct)ct.onsubmit=e=>{e.preventDefault();document.querySelector('.ctok').classList.remove('hidden');ct.reset();};
+  const opts=document.getElementById('opts');
+  if(opts){
+    opts.onclick=e=>{const b=e.target.closest('.opt');if(!b)return;choice=b.dataset.k;
+      opts.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-checked',x===b));
+      document.getElementById('addBtn').textContent='Pre-order · $'+offers[choice].price;
+      const m=document.getElementById('mainImg');m.classList.remove('fade');void m.offsetWidth;m.classList.add('fade');
+      m.className=choice==='duo'?'w-72 sm:w-80 fade':'w-48 sm:w-56 fade';m.innerHTML=choice==='duo'?duo():jar();};
+    document.getElementById('addBtn').onclick=()=>{const o=offers[choice];const ex=bag.find(i=>i.k===choice);ex?ex.q++:bag.push({k:choice,...o,q:1});renderBag();toast(o.label+' added');setTimeout(openBag,250);};
+    document.getElementById('notifyBtn').onclick=()=>showModal('We\'ll let you know','In the live store this saves the customer\'s email in Klaviyo and sends a message the day jars ship.');
+  }
+}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.opacity=1;setTimeout(()=>t.style.opacity=0,1600);}
+const drawer=document.getElementById('drawer'),overlay=document.getElementById('overlay');
+function openBag(){drawer.classList.remove('translate-x-full');overlay.classList.remove('hidden');}
+function closeBag(){drawer.classList.add('translate-x-full');overlay.classList.add('hidden');}
+function renderBag(){
+  const total=bag.reduce((s,i)=>s+i.price*i.q,0);
+  document.getElementById('cartCount').textContent=bag.reduce((s,i)=>s+i.q,0);
+  document.getElementById('bagTotal').textContent='$'+total;
+  document.getElementById('bagItems').innerHTML=bag.length?bag.map(i=>`<div class="flex gap-4 items-center"><div class="w-20 h-20 bg-cream flex items-center justify-center shrink-0"><div class="${i.k==='duo'?'w-16':'w-9'}">${i.k==='duo'?duo():jar()}</div></div><div class="flex-1"><p class="font-serif text-lg leading-tight">Face &amp; Hand Cream</p><p class="text-[12px] text-taupe">${i.label}</p><div class="flex items-center gap-3 mt-2 text-sm"><button data-k="${i.k}" data-d="-1" class="w-7 h-7 border border-nude">−</button>${i.q}<button data-k="${i.k}" data-d="1" class="w-7 h-7 border border-nude">+</button></div></div><span class="font-serif text-xl">$${i.price*i.q}</span></div>`).join(''):'<p class="text-center text-taupe py-16 font-serif text-xl italic">Your bag is empty.</p>';
+}
+document.getElementById('bagItems').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const i=bag.find(x=>x.k===b.dataset.k);i.q+=+b.dataset.d;if(i.q<1)bag=bag.filter(x=>x!==i);renderBag();};
+document.getElementById('cartBtn').onclick=openBag;document.getElementById('closeBag').onclick=closeBag;overlay.onclick=closeBag;
+document.getElementById('menuBtn').onclick=()=>document.getElementById('mobileNav').classList.toggle('hidden');
+const modal=document.getElementById('modal');
+function showModal(t,x){document.getElementById('modalTitle').textContent=t;document.getElementById('modalText').textContent=x;modal.classList.remove('hidden');modal.classList.add('flex');}
+document.getElementById('modalClose').onclick=()=>{modal.classList.add('hidden');modal.classList.remove('flex');};
+document.getElementById('checkoutBtn').onclick=()=>{if(!bag.length){toast('Your bag is empty');return;}showModal('Shopify checkout','In the live store this opens your Shopify checkout with Shop Pay, Apple Pay and cards. The concept stops here.');};
+window.addEventListener('hashchange',render);renderBag();render();
+</script>
+</body>
+</html>
